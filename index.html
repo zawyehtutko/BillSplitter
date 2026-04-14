@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Friend Bill Splitter</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="splitter.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div class="title-block">
+          <p class="eyebrow">Local group</p>
+          <h1>Split bills with friends</h1>
+          <p class="intro">Track shared costs, see who owes what, and settle up without sign-in.</p>
+        </div>
+        <img
+          class="header-art"
+          src="assets/split-evenly.png"
+          alt="Friends sharing a receipt"
+          width="1200"
+          height="760"
+        >
+      </header>
+
+      <section class="workspace" aria-label="Bill splitter workspace">
+        <div class="entry-column">
+          <section class="panel" aria-labelledby="friends-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Step 1</p>
+                <h2 id="friends-title">Friends</h2>
+              </div>
+            </div>
+
+            <form class="inline-form" id="friendForm" novalidate>
+              <label class="field">
+                <span>Name</span>
+                <input id="friendName" name="friendName" type="text" autocomplete="off" maxlength="40" placeholder="Alex">
+              </label>
+              <button type="submit">Add friend</button>
+            </form>
+            <p class="form-error" id="friendError" aria-live="polite"></p>
+            <div class="people-list" id="peopleList" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="expense-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Step 2</p>
+                <h2 id="expense-title">Expense</h2>
+              </div>
+            </div>
+
+            <form id="expenseForm" novalidate>
+              <div class="form-grid">
+                <label class="field">
+                  <span>Description</span>
+                  <input id="expenseDescription" name="description" type="text" autocomplete="off" maxlength="80" placeholder="Dinner">
+                </label>
+
+                <label class="field">
+                  <span>Amount</span>
+                  <input id="expenseAmount" name="amount" type="number" min="0.01" max="9999999.99" step="0.01" inputmode="decimal" placeholder="48.75">
+                </label>
+
+                <label class="field">
+                  <span>Paid by</span>
+                  <select id="expensePayer" name="payer"></select>
+                </label>
+              </div>
+
+              <div class="participants-block">
+                <div class="participant-heading">
+                  <span>Split between</span>
+                  <button class="text-button" id="selectAllParticipants" type="button">Everyone</button>
+                </div>
+                <div class="participant-list" id="expenseParticipants"></div>
+              </div>
+
+              <p class="form-error" id="expenseError" aria-live="polite"></p>
+              <button class="primary-wide" type="submit">Add expense</button>
+            </form>
+          </section>
+        </div>
+
+        <div class="results-column">
+          <section class="metrics" aria-label="Group totals">
+            <div class="metric">
+              <span>Total spent</span>
+              <strong id="totalSpent">$0.00</strong>
+            </div>
+            <div class="metric">
+              <span>Friends</span>
+              <strong id="peopleCount">0</strong>
+            </div>
+            <div class="metric">
+              <span>Expenses</span>
+              <strong id="expenseCount">0</strong>
+            </div>
+          </section>
+
+          <section class="panel" aria-labelledby="balances-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Step 3</p>
+                <h2 id="balances-title">Balances</h2>
+              </div>
+            </div>
+            <div class="balance-list" id="balanceList" aria-live="polite"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="settlements-title">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Step 4</p>
+                <h2 id="settlements-title">Settle up</h2>
+              </div>
+            </div>
+            <div class="settlement-list" id="settlementsList" aria-live="polite"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="panel history-panel" aria-labelledby="history-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">History</p>
+            <h2 id="history-title">Expenses</h2>
+          </div>
+        </div>
+        <div class="expense-history" id="expenseHistory" aria-live="polite"></div>
+      </section>
+
+      <footer class="utility-row">
+        <p id="storageNote">Saved on this device.</p>
+        <button class="danger-button" id="clearGroup" type="button">Clear group</button>
+      </footer>
+
+      <p class="sr-only" id="appStatus" aria-live="polite"></p>
+    </main>
+  </body>
+</html>
